@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>공감학교 - 당신의 고민이 해결되는 곳</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #ffffff;
+        }
+
+        /* 헤더 */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            width: 50px;
+            height: 50px;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* 히어로 섹션 */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .hero-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: #ff6b6b;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #ff5252;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: #667eea;
+        }
+
+        .btn-secondary:hover {
+            background-color: #f0f0f0;
+            transform: translateY(-2px);
+        }
+
+        /* 소개 섹션 */
+        .intro {
+            padding: 60px 20px;
+            background-color: #f9f9f9;
+        }
+
+        .intro-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .intro h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: #667eea;
+        }
+
+        .intro p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        /* 서비스 비교 섹션 */
+        .services {
+            padding: 60px 20px;
+        }
+
+        .services-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .services h2 {
+            font-size: 36px;
+            text-align: center;
+            margin-bottom: 50px;
+            color: #333;
+        }
+
+        .service-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .service-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .service-card h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #667eea;
+        }
+
+        .service-card.premium {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+        }
+
+        .service-card.premium h3 {
+            color: #ff6b6b;
+        }
+
+        .service-features {
+            text-align: left;
+            margin: 20px 0;
+            font-size: 15px;
+            line-height: 2;
+        }
+
+        .service-features li {
+            list-style: none;
+            margin-bottom: 10px;
+        }
+
+        .service-features li:before {
+            content: "✓ ";
+            color: #ff6b6b;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .service-card.premium .service-features li:before {
+            color: #ff6b6b;
+        }
+
+        .service-price {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 20px 0;
+            color: #ff6b6b;
+        }
+
+        .service-card.premium .service-price {
+            color: #ff6b6b;
+        }
+
+        /* 무료 상담 섹션 */
+        .free-consultation {
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .consultation-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .consultation-container h2 {
+            font-size: 36px;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #333;
+        }
+
+        .form-container {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .form-note {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            font-size: 14px;
+            color: #856404;
+        }
+
+        /* 유료 상담 섹션 */
+        .paid-consultation {
+            padding: 60px 20px;
+        }
+
+        .paid-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .paid-container h2 {
+            font-size: 36px;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .paid-container p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .booking-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .btn-booking {
+            padding: 18px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            min-width: 250px;
+        }
+
+        .btn-expert {
+            background-color: #667eea;
+            color: white;
+        }
+
+        .btn-expert:hover {
+            background-color: #5568d3;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-place {
+            background-color: #764ba2;
+            color: white;
+        }
+
+        .btn-place:hover {
+            background-color: #6a3f8f;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(118, 75, 162, 0.3);
+        }
+
+        /* 카카오톡 채널 섹션 */
+        .kakao-section {
+            padding: 60px 20px;
+            background-color: #fff8e1;
+            border-top: 3px solid #ffc107;
+        }
+
+        .kakao-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .kakao-container h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .kakao-container p {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .btn-kakao {
+            padding: 18px 40px;
+            background-color: #ffc107;
+            color: #333;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .btn-kakao:hover {
+            background-color: #ffb300;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 193, 7, 0.3);
+        }
+
+        /* 푸터 */
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 15px;
+            color: #ffc107;
+        }
+
+        .footer-section p {
+            font-size: 14px;
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #555;
+            padding-top: 20px;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        /* 반응형 */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .nav-links {
+                gap: 15px;
+                font-size: 14px;
+            }
+
+            .service-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .booking-buttons {
+                flex-direction: column;
+            }
+
+            .btn-booking {
+                width: 100%;
+            }
+
+            .intro h2, .services h2, .paid-container h2, .kakao-container h2 {
+                font-size: 28px;
+            }
+
+            .footer-info {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* iframe 스타일 */
+        .form-iframe {
+            width: 100%;
+            height: 1200px;
+            border: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 헤더 -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <img src="logo.png" alt="공감학교 로고">
+                <div class="logo-text">공감학교</div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#intro">소개</a></li>
+                <li><a href="#services">서비스</a></li>
+                <li><a href="#free">무료상담</a></li>
+                <li><a href="#paid">유료상담</a></li>
+                <li><a href="#kakao">문의</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- 히어로 섹션 -->
+    <section class="hero">
+        <div class="hero-container">
+            <h1>당신의 고민이 해결되는 곳</h1>
+            <p>공감학교에서는 당신의 이야기를 듣고, 함께 해결책을 찾습니다.</p>
+            <div class="cta-buttons">
+                <a href="#free" class="btn btn-primary">무료 상담 신청하기</a>
+                <a href="#paid" class="btn btn-secondary">유료 상담 예약하기</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 소개 섹션 -->
+    <section class="intro" id="intro">
+        <div class="intro-container">
+            <h2>공감학교는 어떤 곳인가요?</h2>
+            <p>
+                심리상담센터 공감학교는 당신의 마음을 이해하고 함께 성장하는 공간입니다.
+                <br><br>
+                직장 스트레스, 대인관계, 불안감, 우울감 등 다양한 심리적 어려움을 겪고 있는 분들을 위해,
+                전문 상담사가 따뜻한 공감과 실질적인 조언을 제공합니다.
+                <br><br>
+                먼저 무료 상담으로 당신의 상황을 객관적으로 이해하고, 필요시 심화된 유료 상담을 통해
+                실제 변화를 만들어 나갈 수 있습니다.
+            </p>
+        </div>
+    </section>
+
+    <!-- 서비스 비교 섹션 -->
+    <section class="services" id="services">
+        <div class="services-container">
+            <h2>무료 상담 vs 유료 상담</h2>
+            <div class="service-cards">
+                <!-- 무료 상담 -->
+                <div class="service-card">
+                    <h3>📋 무료 상담</h3>
+                    <div class="service-price">무료</div>
+                    <ul class="service-features">
+                        <li>온라인 설문 작성</li>
+                        <li>AI 기반 초기 분석</li>
+                        <li>맞춤형 피드백</li>
+                        <li>상담 방향 제시</li>
+                        <li>이메일로 결과 수신</li>
+                    </ul>
+                    <p style="margin-top: 20px; font-size: 14px; color: #666;">
+                        ✓ 자신의 상황을 객관적으로 이해하고 싶을 때
+                        <br>✓ 첫 걸음을 내딛고 싶을 때
+                    </p>
+                </div>
+
+                <!-- 유료 상담 -->
+                <div class="service-card premium">
+                    <h3>💬 유료 상담</h3>
+                    <div class="service-price">50분 상담</div>
+                    <ul class="service-features">
+                        <li>전문 상담사와 1:1 상담</li>
+                        <li>심화된 문제 분석</li>
+                        <li>개인화된 해결 전략</li>
+                        <li>실행 계획 수립</li>
+                        <li>지속적인 피드백</li>
+                    </ul>
+                    <p style="margin-top: 20px; font-size: 14px;">
+                        ✓ 실제 변화를 원할 때
+                        <br>✓ 전문가의 깊이 있는 조언이 필요할 때
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 무료 상담 섹션 -->
+    <section class="free-consultation" id="free">
+        <div class="consultation-container">
+            <h2>무료 상담 신청하기</h2>
+            <div class="form-container">
+                <div class="form-note">
+                    💡 <strong>무료 상담 신청 시 주의사항:</strong> 
+                    아래 양식을 작성해주시면, 48시간 이내에 AI 기반 상담 분석 결과를 이메일로 보내드립니다.
+                    더 깊이 있는 상담이 필요하신 경우, 유료 상담 예약으로 진행하실 수 있습니다.
+                </div>
+                <iframe class="form-iframe" src="https://docs.google.com/forms/d/e/1FAIpQLSdX0EDTomHrbGiYdKV9INxOF5gfelwbvtnJcMbFyi8hOhkT9g/viewform?embedded=true" frameborder="0" marginheight="0" marginwidth="0">로드 중…</iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- 유료 상담 섹션 -->
+    <section class="paid-consultation" id="paid">
+        <div class="paid-container">
+            <h2>유료 상담 예약하기</h2>
+            <p>
+                무료 상담으로 당신의 상황을 파악했다면, 이제 실제 변화를 위해 전문 상담사와 함께하세요.
+                <br><br>
+                <strong>50분 1:1 맞춤형 상담</strong>을 통해 구체적인 해결 전략을 수립하고,
+                지속적인 피드백을 받을 수 있습니다.
+            </p>
+            <div class="booking-buttons">
+                <a href="https://naver.me/FFqQgAto" class="btn-booking btn-expert" target="_blank">
+                    🔗 네이버 엑스퍼트 예약
+                </a>
+                <a href="https://naver.me/FCrNYG1b" class="btn-booking btn-place" target="_blank">
+                    📍 공감학교 플레이스 예약
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 카카오톡 채널 섹션 -->
+    <section class="kakao-section" id="kakao">
+        <div class="kakao-container">
+            <h2>궁금한 점이 있으신가요?</h2>
+            <p>
+                상담 예약, 서비스 문의, 기타 궁금한 사항은 
+                <strong>카카오톡 채널</strong>을 통해 편하게 문의해주세요.
+                <br>
+                빠른 시간 내에 친절하게 답변해드리겠습니다.
+            </p>
+            <a href="http://pf.kakao.com/_GFNqxj" class="btn-kakao" target="_blank">
+                💬 카카오톡 채널 문의하기
+            </a>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-info">
+                <div class="footer-section">
+                    <h4>공감학교</h4>
+                    <p>
+                        당신의 고민이 해결되는 곳
+                        <br>
+                        심리상담센터 공감학교
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h4>📍 위치</h4>
+                    <p>경북 포항시 북구 삼호로</p>
+                </div>
+                <div class="footer-section">
+                    <h4>📧 이메일</h4>
+                    <p>empathyclass@naver.com</p>
+                </div>
+                <div class="footer-section">
+                    <h4>💬 문의</h4>
+                    <p>
+                        카카오톡 채널로 문의해주세요.
+                        <br>
+                        <a href="http://pf.kakao.com/_GFNqxj" style="color: #ffc107; text-decoration: none;" target="_blank">
+                            카카오톡 채널 바로가기
+                        </a>
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 공감학교. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 부드러운 스크롤
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
